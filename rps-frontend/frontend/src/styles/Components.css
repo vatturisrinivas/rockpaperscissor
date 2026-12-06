@@ -1,0 +1,574 @@
+
+/* =================================
+   SCOREBOARD
+================================= */
+
+.scoreboard {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 25px;
+
+    padding: 25px 35px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(155, 123, 255, 0.09),
+        rgba(0, 217, 255, 0.05)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.25),
+        inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.score-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.player-indicator,
+.computer-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.player-indicator {
+    background: var(--accent-purple);
+    box-shadow: 0 0 10px var(--accent-purple);
+}
+
+.computer-indicator {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.score-value {
+    font-family: var(--font-heading);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.player-card .score-value {
+    color: var(--accent-purple);
+    text-shadow: 0 0 25px rgba(155, 123, 255, 0.4);
+}
+
+.computer-card .score-value {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
+}
+
+.score-caption {
+    color: var(--text-secondary);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.versus {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.04);
+
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+
+
+/* =================================
+   BATTLE ARENA
+================================= */
+
+.battle-arena {
+    width: 100%;
+
+    padding: 30px;
+
+    background: rgba(17, 17, 31, 0.85);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.arena-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 30px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.arena-heading span {
+    width: 35px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.battle-content {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.fighter {
+    min-height: 190px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border-radius: 15px;
+    border: 1px solid transparent;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.player-fighter {
+    border-color: rgba(155, 123, 255, 0.2);
+    box-shadow: inset 0 0 35px rgba(155, 123, 255, 0.04);
+}
+
+.computer-fighter {
+    border-color: rgba(0, 217, 255, 0.2);
+    box-shadow: inset 0 0 35px rgba(0, 217, 255, 0.04);
+}
+
+.fighter-label {
+    color: var(--text-secondary);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.fighter-icon {
+    width: 85px;
+    height: 85px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    font-size: 43px;
+
+    transition: transform 0.3s ease;
+}
+
+.player-fighter .fighter-icon {
+    box-shadow: 0 0 25px rgba(155, 123, 255, 0.08);
+}
+
+.computer-fighter .fighter-icon {
+    box-shadow: 0 0 25px rgba(0, 217, 255, 0.08);
+}
+
+.fighter-choice {
+    color: var(--text-secondary);
+
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.battle-versus {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        var(--accent-purple),
+        #6041db
+    );
+
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 900;
+
+    box-shadow:
+        0 0 25px rgba(155, 123, 255, 0.3);
+}
+
+.thinking {
+    animation: thinking-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes thinking-pulse {
+    from {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+
+
+/* =================================
+   CHOICE BUTTONS
+================================= */
+
+.choice-button {
+    min-height: 190px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    padding: 25px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.015)
+    );
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.choice-icon {
+    font-size: 48px;
+
+    transition: transform 0.25s ease;
+}
+
+.choice-name {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.choice-description {
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ROCK */
+
+.choice-button.rock:hover:not(:disabled) {
+    border-color: var(--accent-purple);
+
+    background: rgba(155, 123, 255, 0.1);
+
+    box-shadow:
+        0 0 30px rgba(155, 123, 255, 0.15);
+
+    transform: translateY(-7px);
+}
+
+/* PAPER */
+
+.choice-button.paper:hover:not(:disabled) {
+    border-color: var(--accent-cyan);
+
+    background: rgba(0, 217, 255, 0.08);
+
+    box-shadow:
+        0 0 30px rgba(0, 217, 255, 0.15);
+
+    transform: translateY(-7px);
+}
+
+/* SCISSORS */
+
+.choice-button.scissors:hover:not(:disabled) {
+    border-color: var(--warning);
+
+    background: rgba(255, 202, 88, 0.08);
+
+    box-shadow:
+        0 0 30px rgba(255, 202, 88, 0.15);
+
+    transform: translateY(-7px);
+}
+
+.choice-button.rock:hover .choice-icon,
+.choice-button.paper:hover .choice-icon,
+.choice-button.scissors:hover .choice-icon {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+.choice-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+
+/* =================================
+   RESULT PANEL
+================================= */
+
+.result-panel {
+    width: 100%;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    transition: 0.3s ease;
+}
+
+.result-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.result-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+}
+
+.result-panel h2 {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.result-panel p {
+    margin-top: 9px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* WIN */
+
+.result-panel.win {
+    border-color: rgba(0, 245, 160, 0.35);
+    background: rgba(0, 245, 160, 0.06);
+}
+
+.result-panel.win h2,
+.result-panel.win .result-indicator span {
+    color: var(--success);
+}
+
+.result-panel.win .result-indicator span {
+    background: var(--success);
+    box-shadow: 0 0 10px var(--success);
+}
+
+/* LOSE */
+
+.result-panel.lose {
+    border-color: rgba(255, 82, 119, 0.35);
+    background: rgba(255, 82, 119, 0.06);
+}
+
+.result-panel.lose h2 {
+    color: var(--danger);
+}
+
+.result-panel.lose .result-indicator span {
+    background: var(--danger);
+    box-shadow: 0 0 10px var(--danger);
+}
+
+/* DRAW */
+
+.result-panel.draw {
+    border-color: rgba(255, 202, 88, 0.35);
+    background: rgba(255, 202, 88, 0.06);
+}
+
+.result-panel.draw h2 {
+    color: var(--warning);
+}
+
+.result-panel.draw .result-indicator span {
+    background: var(--warning);
+    box-shadow: 0 0 10px var(--warning);
+}
+
+
+
+/* =================================
+   RESPONSIVE COMPONENTS
+================================= */
+
+@media (max-width: 700px) {
+
+    .scoreboard {
+        padding: 20px 12px;
+        gap: 10px;
+    }
+
+    .score-value {
+        font-size: 38px;
+    }
+
+    .score-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .battle-arena {
+        padding: 20px 12px;
+    }
+
+    .battle-content {
+        gap: 10px;
+    }
+
+    .fighter {
+        min-height: 155px;
+    }
+
+    .fighter-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 34px;
+    }
+
+    .fighter-label {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .battle-versus {
+        width: 35px;
+        height: 35px;
+        font-size: 10px;
+    }
+
+    .choice-button {
+        min-height: 155px;
+        padding: 15px 8px;
+    }
+
+    .choice-icon {
+        font-size: 38px;
+    }
+
+    .choice-name {
+        font-size: 10px;
+    }
+
+    .choice-description {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .score-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .versus {
+        width: 35px;
+        height: 35px;
+    }
+
+    .choice-button {
+        min-height: 120px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 15px 22px;
+    }
+
+    .choice-icon {
+        width: 55px;
+        font-size: 35px;
+    }
+
+    .choice-description {
+        margin-left: auto;
+    }
+
+    .result-panel h2 {
+        font-size: 20px;
+    }
+
+}

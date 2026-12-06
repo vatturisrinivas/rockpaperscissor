@@ -1,0 +1,366 @@
+
+/* =================================
+   GAME PAGE
+================================= */
+
+.app {
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.game-page {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 35px 7% 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(107, 70, 255, 0.13),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 85% 40%,
+            rgba(0, 217, 255, 0.09),
+            transparent 35%
+        ),
+        #080812;
+}
+
+
+/* =================================
+   BACKGROUND GRID
+================================= */
+
+.game-page::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.game-header {
+    width: 100%;
+    max-width: 1150px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-symbol {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 900;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        var(--accent-purple),
+        #6041db
+    );
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 20px rgba(155, 123, 255, 0.35);
+}
+
+.logo-name {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-name span {
+    color: var(--accent-cyan);
+}
+
+.game-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 15px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    color: var(--success);
+
+    background: rgba(0, 245, 160, 0.06);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+
+    border-radius: 30px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    box-shadow: 0 0 10px var(--success);
+}
+
+
+/* =================================
+   HEADER CONTENT
+================================= */
+
+.header-content {
+    text-align: center;
+
+    margin: 75px auto 55px;
+}
+
+.header-label {
+    margin-bottom: 17px;
+
+    color: var(--accent-cyan);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.header-content h1 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 2px;
+}
+
+.header-content h1 span {
+    color: var(--accent-purple);
+
+    text-shadow:
+        0 0 25px rgba(155, 123, 255, 0.4);
+}
+
+.header-description {
+    margin-top: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   GAME CONTENT
+================================= */
+
+.game-content {
+    width: 100%;
+    max-width: 1000px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 35px;
+}
+
+
+/* =================================
+   CHOICE SECTION
+================================= */
+
+.choice-section {
+    width: 100%;
+    text-align: center;
+}
+
+.choice-heading {
+    margin-bottom: 25px;
+}
+
+.choice-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.choice-heading p {
+    margin-top: 9px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* =================================
+   CHOICE BUTTON LAYOUT
+================================= */
+
+.choice-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+
+    width: 100%;
+}
+
+
+/* =================================
+   RESET BUTTON
+================================= */
+
+.reset-button {
+    padding: 12px 28px;
+
+    border: 1px solid rgba(155, 123, 255, 0.35);
+    border-radius: 8px;
+
+    background: rgba(155, 123, 255, 0.07);
+
+    color: var(--accent-purple);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.reset-button:hover:not(:disabled) {
+    background: var(--accent-purple);
+    color: white;
+
+    box-shadow:
+        0 0 22px rgba(155, 123, 255, 0.35);
+}
+
+.reset-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.error-message {
+    color: var(--danger);
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    .game-page {
+        padding: 25px 5% 45px;
+    }
+
+    .header-content {
+        margin: 65px auto 45px;
+    }
+
+    .header-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .header-description {
+        font-size: 12px;
+    }
+
+    .game-content {
+        gap: 28px;
+    }
+
+    .choice-buttons {
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .logo-name {
+        font-size: 12px;
+    }
+
+    .logo-symbol {
+        width: 35px;
+        height: 35px;
+    }
+
+    .game-status {
+        padding: 7px 10px;
+        font-size: 8px;
+    }
+
+    .choice-buttons {
+        grid-template-columns: 1fr;
+    }
+
+}

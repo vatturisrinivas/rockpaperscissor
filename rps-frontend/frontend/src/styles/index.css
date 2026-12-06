@@ -1,0 +1,76 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* CSS RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ROOT VARIABLES */
+
+:root {
+    --bg-primary: #080812;
+    --bg-secondary: #11111f;
+    --bg-card: #171729;
+
+    --accent-purple: #9b7bff;
+    --accent-cyan: #00d9ff;
+
+    --text-primary: #ffffff;
+    --text-secondary: #9292aa;
+
+    --success: #00f5a0;
+    --danger: #ff5277;
+    --warning: #ffca58;
+
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+
+/* HTML AND BODY */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+
+    overflow-x: hidden;
+}
+
+
+/* ROOT ELEMENT */
+
+#root {
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* BUTTON RESET */
+
+button {
+    font-family: inherit;
+    color: inherit;
+}
+
+
+/* SELECTION COLOR */
+
+::selection {
+    background: var(--accent-purple);
+    color: white;
+}
