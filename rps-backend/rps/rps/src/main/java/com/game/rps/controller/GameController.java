@@ -7,7 +7,10 @@ import com.game.rps.dto.GameRequest;
 import com.game.rps.dto.GameResponse;
 import com.game.rps.service.GameService;
 
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+	    "http://localhost:5173",
+	    "https://rockpaperscissor-zeta-six.vercel.app"
+	})
 @RestController
 @RequestMapping("/api/game")
 public class GameController {
